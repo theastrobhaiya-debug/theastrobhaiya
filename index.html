@@ -6,16 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>The Astro Bhaiya | Shivam Bansal</title>
-
-<meta name="description" content="Book a personal Vedic astrology consultation with Shivam Bansal, The Astro Bhaiya.">
-
-<link rel="canonical" href="https://theastrobhaiya.com/">
-
+<meta name="description" content="Personal Vedic astrology consultations with Shivam Bansal.">
 <meta name="theme-color" content="#f8f4ec">
+<link rel="icon" href="/favicon.png?v=2">
+<link rel="canonical" href="https://theastrobhaiya.com/">
 
 <style>
 :root {
-  --bg: #f8f4ec;
   --gold: #ad824d;
   --dark: #282019;
   --muted: #817467;
@@ -35,19 +32,27 @@ body {
       #f8f4ec 48%,
       #eee3d2 100%);
   color: var(--dark);
-  font-family: "Georgia", serif;
+  font-family: Georgia, serif;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .container {
   width: 100%;
   max-width: 650px;
-  padding: 35px 24px;
+  padding: 45px 24px;
   text-align: center;
   animation: appear 1.2s ease both;
+}
+
+.logo {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 25px;
 }
 
 .brand {
@@ -56,29 +61,7 @@ body {
   font-weight: 700;
   letter-spacing: 5px;
   color: var(--gold);
-  margin-bottom: 65px;
-}
-
-.symbol {
-  width: 100px;
-  height: 100px;
-  border: 1px solid #c7a477;
-  border-radius: 50%;
-  margin: 0 auto 35px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 47px;
-  color: var(--gold);
-  position: relative;
-}
-
-.symbol:before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid #dfc9aa;
-  border-radius: 50%;
+  margin-bottom: 55px;
 }
 
 .eyebrow {
@@ -87,7 +70,7 @@ body {
   letter-spacing: 4px;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 h1 {
@@ -118,11 +101,11 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 245px;
-  padding: 17px 28px;
+  min-width: 255px;
+  padding: 18px 28px;
   background: var(--dark);
   color: white;
-  border-radius: 2px;
+  border-radius: 3px;
   font-family: Arial, sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -140,15 +123,9 @@ h1 {
   font-family: Arial, sans-serif;
   font-size: 11px;
   letter-spacing: 1.5px;
+  line-height: 2;
   color: #998978;
   margin-top: 32px;
-}
-
-.redirect {
-  font-family: Arial, sans-serif;
-  color: #a39688;
-  font-size: 11px;
-  margin-top: 17px;
 }
 
 .footer {
@@ -171,16 +148,21 @@ h1 {
 }
 
 @media(max-width: 600px) {
-  .brand {
-    margin-bottom: 55px;
+  .logo {
+    width: 125px;
+    height: 125px;
   }
 
-  .footer {
-    margin-top: 55px;
+  .brand {
+    margin-bottom: 48px;
   }
 
   .description {
     font-size: 14px;
+  }
+
+  .footer {
+    margin-top: 50px;
   }
 }
 
@@ -197,11 +179,15 @@ h1 {
 
 <main class="container">
 
+  <img
+    src="/favicon.png?v=2"
+    alt="The Astro Bhaiya Logo"
+    class="logo"
+  >
+
   <div class="brand">
     THE ASTRO BHAIYA
   </div>
-
-  <div class="symbol">✧</div>
 
   <div class="eyebrow">
     Vedic Astrology • Personal Guidance
@@ -223,36 +209,22 @@ h1 {
   <a
     class="button"
     href="https://topmate.io/astrobhaiya"
-    id="continue"
+    target="_blank"
+    rel="noopener noreferrer"
   >
     BOOK A CONSULTATION &nbsp; →
   </a>
 
   <div class="trust">
-    16,000+ CONSULTATIONS &nbsp; • &nbsp; PERSONAL 1:1 SESSIONS
-  </div>
-
-  <div class="redirect" id="redirectText">
-    Taking you to the consultation portal...
+    16,000+ CONSULTATIONS<br>
+    PERSONAL 1:1 SESSIONS
   </div>
 
   <div class="footer">
-    SHIVAM BANSAL &nbsp; | &nbsp; THE ASTRO BHAIYA
+    SHIVAM BANSAL | THE ASTRO BHAIYA
   </div>
 
 </main>
-
-<script>
-  const destination = "https://topmate.io/astrobhaiya";
-
-  const redirectTimer = setTimeout(() => {
-    window.location.replace(destination);
-  }, 2500);
-
-  document.getElementById("continue").addEventListener("click", () => {
-    clearTimeout(redirectTimer);
-  });
-</script>
 
 </body>
 </html>
