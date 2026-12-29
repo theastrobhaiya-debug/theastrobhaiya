@@ -13,7 +13,6 @@
 <style>
 :root {
   --yellow: #ffd400;
-  --yellow-soft: #fff5bf;
   --gold: #b87d14;
   --dark: #282019;
   --muted: #5a4a3a;
@@ -48,7 +47,7 @@ body {
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(255, 253, 246, 0.9);
+  background: rgba(255, 253, 246, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -233,7 +232,7 @@ h1 {
   line-height: 1.85;
   color: var(--muted);
   max-width: 450px;
-  margin: 0 auto 28px;
+  margin: 0 auto 26px;
 }
 
 /* Session Pricing Strip */
@@ -549,11 +548,7 @@ h1 {
       with Shivam Bansal.
     </p>
 
-    <div class="session-strip">
-      <div class="session-chip">30 Min • <span>₹649</span></div>
-      <div class="session-chip">60 Min • <span>₹1,149</span></div>
-      <div class="session-chip">Abroad • <span>International Rates</span></div>
-    </div>
+    <div class="session-strip" id="sessionStrip"></div>
 
     <div class="divider"></div>
 
@@ -569,7 +564,7 @@ h1 {
     <a
       class="alt-link"
       id="directFormLink"
-      href="https://form.typeform.com/to/BcgPtwlF"
+      href="https://form.typeform.com/to/WSUJXAGR"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -593,7 +588,7 @@ h1 {
         <a
           class="modal-open-tab"
           id="modalExternalLink"
-          href="https://form.typeform.com/to/BcgPtwlF"
+          href="https://form.typeform.com/to/WSUJXAGR"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -613,7 +608,7 @@ h1 {
 
 <script>
   const SITE_CONFIG = {
-    typeformUrl: "https://form.typeform.com/to/BcgPtwlF",
+    typeformBaseUrl: "https://form.typeform.com/to/WSUJXAGR",
     navLinks: [
       { label: "Free Tools", href: "https://mauksh.in", external: true },
       { label: "Shop Crystals", href: "https://mauksh.com", external: true },
@@ -624,7 +619,17 @@ h1 {
       { label: "mauksh.com", href: "https://mauksh.com" },
       { label: "Instagram", href: "https://instagram.com/astrologershivambansal" },
       { label: "YouTube", href: "https://youtube.com/@maukshdotcom" }
-    ]
+    ],
+    pricingChips: {
+      india: [
+        { label: "30 Min", fee: "₹649" },
+        { label: "60 Min", fee: "₹1,149" }
+      ],
+      abroad: [
+        { label: "30 Min", fee: "$15" },
+        { label: "60 Min", fee: "$30" }
+      ]
+    }
   };
 
   // Render Navigation Dynamically
@@ -661,6 +666,40 @@ h1 {
     menuToggle.innerHTML = "&#9776;";
   }
 
+  // Detect region from query/hash or timezone
+  const params = new URLSearchParams(window.location.search);
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+  const rawRegion = (
+    params.get("region") ||
+    hashParams.get("region") ||
+    (detectedTz === "Asia/Kolkata" || detectedTz === "Asia/Calcutta" ? "india" : "abroad")
+  ).toLowerCase();
+  const activeRegion = rawRegion === "abroad" ? "abroad" : "india";
+
+  const chips = SITE_CONFIG.pricingChips[activeRegion];
+  document.getElementById("sessionStrip").innerHTML = chips
+    .map((c) => `<div class="session-chip">${c.label} • <span>${c.fee}</span></div>`)
+    .join("");
+
+  // Build Typeform URL with hidden/query & hash params
+  const queryOut = new URLSearchParams();
+  const utmSource = params.get("utm_source") || hashParams.get("utm_source");
+  const utmCampaign = params.get("utm_campaign") || hashParams.get("utm_campaign");
+  const refVal = params.get("ref") || hashParams.get("ref");
+
+  if (utmSource) queryOut.set("utm_source", utmSource);
+  if (utmCampaign) queryOut.set("utm_campaign", utmCampaign);
+
+  const hashOut = new URLSearchParams();
+  if (refVal) hashOut.set("ref", refVal);
+  hashOut.set("region", activeRegion);
+
+  const finalTypeformUrl =
+    SITE_CONFIG.typeformBaseUrl +
+    (queryOut.toString() ? `?${queryOut.toString()}` : "") +
+    `#${hashOut.toString()}`;
+
   // Modal & Lazy-Loaded Typeform Embed
   const modal = document.getElementById("bookingModal");
   const typeformFrame = document.getElementById("typeformFrame");
@@ -668,16 +707,6 @@ h1 {
   const closeBtn = document.getElementById("closeBookingBtn");
   const directFormLink = document.getElementById("directFormLink");
   const modalExternalLink = document.getElementById("modalExternalLink");
-
-  const params = new URLSearchParams(window.location.search);
-  const hashExtras = new URLSearchParams();
-  if (params.get("ref")) hashExtras.set("ref", params.get("ref"));
-  if (params.get("utm_source")) hashExtras.set("utm_source", params.get("utm_source"));
-  if (params.get("region")) hashExtras.set("region", params.get("region"));
-
-  const finalTypeformUrl = hashExtras.toString()
-    ? `${SITE_CONFIG.typeformUrl}#${hashExtras.toString()}`
-    : SITE_CONFIG.typeformUrl;
 
   directFormLink.href = finalTypeformUrl;
   modalExternalLink.href = finalTypeformUrl;
@@ -716,7 +745,7 @@ h1 {
     }
   });
 
-  if (window.location.hash === "#book" || params.get("book") === "1") {
+  if (hashParams.get("book") === "1" || params.get("book") === "1" || window.location.hash.includes("book")) {
     openModal();
   }
 </script>
